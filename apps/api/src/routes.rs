@@ -1,10 +1,10 @@
-use axum::Json;
+use axum::{Json, extract::State};
 use serde::Serialize;
 
-use crate::dto::{
+use crate::{dto::{
     OverviewHealthDto, OverviewInsightDto, OverviewMetaDto, OverviewPerformanceDto,
-    OverviewResponseDto, OverviewRiskDto,
-};
+    OverviewResponseDto, OverviewRiskDto, OverviewTotalTradesDto,
+}, state::AppState};
 
 #[derive(Debug, Serialize)]
 pub struct HealthResponse {
@@ -15,7 +15,7 @@ pub async fn health() -> Json<HealthResponse> {
     Json(HealthResponse { status: "ok" })
 }
 
-pub async fn get_overview() -> Json<OverviewResponseDto> {
+pub async fn get_overview(State(state): State<AppState>) -> Json<OverviewResponseDto> {
     Json(OverviewResponseDto {
         meta: OverviewMetaDto {
             timeframe: "30m".to_string(),
@@ -57,5 +57,8 @@ pub async fn get_overview() -> Json<OverviewResponseDto> {
             solo_avg_r: 0.291,
             edge_pct: 116.0,
         },
+        total_trades: OverviewTotalTradesDto{
+            total_trades:state.trades.len() as u32
+        }
     })
 }

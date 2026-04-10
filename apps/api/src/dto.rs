@@ -8,6 +8,13 @@ pub struct OverviewResponseDto {
     pub risk: OverviewRiskDto,
     pub health: OverviewHealthDto,
     pub insight: OverviewInsightDto,
+    pub total_trades: OverviewTotalTradesDto,
+}
+
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OverviewTotalTradesDto {
+    pub total_trades: u32,
 }
 
 #[derive(Debug, Serialize)]
