@@ -1,0 +1,33 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+}
+
+.icon {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.up {
+  color: var(--color-positive);
+  background: var(--color-positive-dim);
+}
+
+.down {
+  color: var(--color-danger);
+  background: var(--color-danger-dim);
+}
+
+.flat {
+  color: var(--color-warning);
+  background: var(--color-warning-dim);
+}
