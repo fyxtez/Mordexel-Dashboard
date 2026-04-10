@@ -73,3 +73,21 @@ export interface ApiResponse {
   rolling_window: TimeframeMap<RollingWindow[]>;
   // Future sections will be added here as we build more pages
 }
+
+
+import type { OverviewResponseDto } from "@/types/overview";
+
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8080";
+
+export async function getOverview(): Promise<OverviewResponseDto> {
+  const response = await fetch(`${API_BASE_URL}/api/overview`, {
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch overview: ${response.status}`);
+  }
+
+  return response.json();
+}
