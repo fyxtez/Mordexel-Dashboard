@@ -63,22 +63,74 @@ function scaleRows(base: SymbolRow[], factor: number): SymbolRow[] {
   }));
 }
 
+const TIME_TO_OUTCOME_30M = [
+  { symbol: "ADAUSDT", tp1_mins: 173, tp2_mins: 517, tp3_mins: 952, sl_mins: 447, sl_tp1_ratio: 2.59 },
+  { symbol: "BNBUSDT", tp1_mins: 242, tp2_mins: 541, tp3_mins: 713, sl_mins: 351, sl_tp1_ratio: 1.45 },
+  { symbol: "BTCUSDT", tp1_mins: 307, tp2_mins: 643, tp3_mins: 963, sl_mins: 355, sl_tp1_ratio: 1.16 },
+  { symbol: "ETHUSDT", tp1_mins: 284, tp2_mins: 511, tp3_mins: 499, sl_mins: 365, sl_tp1_ratio: 1.28 },
+  { symbol: "SOLUSDT", tp1_mins: 123, tp2_mins: 405, tp3_mins: 900, sl_mins: 255, sl_tp1_ratio: 2.07 },
+  { symbol: "TRXUSDT", tp1_mins: 145, tp2_mins: 359, tp3_mins: 727, sl_mins: 224, sl_tp1_ratio: 1.55 },
+  { symbol: "XRPUSDT", tp1_mins: 300, tp2_mins: 535, tp3_mins: 730, sl_mins: 447, sl_tp1_ratio: 1.49 },
+];
+
+const TIME_TO_OUTCOME_1H = [
+  { symbol: "ADAUSDT", tp1_mins: 558, tp2_mins: 593, tp3_mins: 672, sl_mins: 1439, sl_tp1_ratio: 2.58 },
+  { symbol: "BNBUSDT", tp1_mins: 104, tp2_mins: 1149, tp3_mins: 1475, sl_mins: 819, sl_tp1_ratio: 7.90 },
+  { symbol: "BTCUSDT", tp1_mins: 99, tp2_mins: 1103, tp3_mins: 1364, sl_mins: 866, sl_tp1_ratio: 8.72 },
+  { symbol: "ETHUSDT", tp1_mins: 308, tp2_mins: 1360, tp3_mins: 2900, sl_mins: 758, sl_tp1_ratio: 2.46 },
+  { symbol: "SOLUSDT", tp1_mins: 311, tp2_mins: 1321, tp3_mins: 1518, sl_mins: 371, sl_tp1_ratio: 1.19 },
+  { symbol: "TRXUSDT", tp1_mins: 238, tp2_mins: 1090, tp3_mins: 1318, sl_mins: 1220, sl_tp1_ratio: 5.12 },
+  { symbol: "XRPUSDT", tp1_mins: 151, tp2_mins: 638, tp3_mins: 3217, sl_mins: 618, sl_tp1_ratio: 4.08 },
+];
+
 const MOCK: Record<RModel, Record<string, SymbolTimeframeBlock>> = {
   tp2_tp3_split: {
-    "30m": { volatility: VOL_30M.tp2_tp3_split, symbols: ROWS_30M },
-    "1h":  { volatility: VOL_1H.tp2_tp3_split,  symbols: ROWS_1H },
+    "30m": {
+      volatility: VOL_30M.tp2_tp3_split,
+      symbols: ROWS_30M,
+      timeToOutcome: TIME_TO_OUTCOME_30M,
+    },
+    "1h": {
+      volatility: VOL_1H.tp2_tp3_split,
+      symbols: ROWS_1H,
+      timeToOutcome: TIME_TO_OUTCOME_1H,
+    },
   },
   tp2_first: {
-    "30m": { volatility: VOL_30M.tp2_first, symbols: scaleRows(ROWS_30M, 0.84) },
-    "1h":  { volatility: VOL_1H.tp2_first,  symbols: scaleRows(ROWS_1H, 0.86) },
+    "30m": {
+      volatility: VOL_30M.tp2_first,
+      symbols: scaleRows(ROWS_30M, 0.84),
+      timeToOutcome: TIME_TO_OUTCOME_30M,
+    },
+    "1h": {
+      volatility: VOL_1H.tp2_first,
+      symbols: scaleRows(ROWS_1H, 0.86),
+      timeToOutcome: TIME_TO_OUTCOME_1H,
+    },
   },
   tp1_first: {
-    "30m": { volatility: VOL_30M.tp1_first, symbols: scaleRows(ROWS_30M, 0.29) },
-    "1h":  { volatility: VOL_1H.tp1_first,  symbols: scaleRows(ROWS_1H, 0.23) },
+    "30m": {
+      volatility: VOL_30M.tp1_first,
+      symbols: scaleRows(ROWS_30M, 0.29),
+      timeToOutcome: TIME_TO_OUTCOME_30M,
+    },
+    "1h": {
+      volatility: VOL_1H.tp1_first,
+      symbols: scaleRows(ROWS_1H, 0.23),
+      timeToOutcome: TIME_TO_OUTCOME_1H,
+    },
   },
   ladder_333: {
-    "30m": { volatility: VOL_30M.ladder_333, symbols: scaleRows(ROWS_30M, 0.63) },
-    "1h":  { volatility: VOL_1H.ladder_333,  symbols: scaleRows(ROWS_1H, 0.67) },
+    "30m": {
+      volatility: VOL_30M.ladder_333,
+      symbols: scaleRows(ROWS_30M, 0.63),
+      timeToOutcome: TIME_TO_OUTCOME_30M,
+    },
+    "1h": {
+      volatility: VOL_1H.ladder_333,
+      symbols: scaleRows(ROWS_1H, 0.67),
+      timeToOutcome: TIME_TO_OUTCOME_1H,
+    },
   },
 };
 

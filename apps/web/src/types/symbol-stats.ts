@@ -30,9 +30,19 @@ export interface SymbolRow {
   mu_sigma: number;
 }
 
+export interface TimeToOutcomeRow {
+  symbol: string;
+  tp1_mins: number | null;
+  tp2_mins: number | null;
+  tp3_mins: number | null;
+  sl_mins: number | null;
+  sl_tp1_ratio: number | null;
+}
+
 export interface SymbolTimeframeBlock {
   volatility: SymbolVolatility;
   symbols: SymbolRow[];
+  timeToOutcome: TimeToOutcomeRow[];
 }
 
 /** Server returns this keyed by model, then by timeframe */
