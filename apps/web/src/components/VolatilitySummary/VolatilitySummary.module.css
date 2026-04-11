@@ -1,3 +1,9 @@
+.outer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
 .row {
   display: flex;
   gap: 16px;
@@ -5,16 +11,24 @@
   padding: 14px 20px;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
 
 .item {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  cursor: help;
+}
+
+.item:hover .hint {
+  opacity: 1;
 }
 
 .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 9px;
   font-weight: 600;
   font-family: var(--font-mono);
@@ -23,9 +37,48 @@
   color: var(--text-dim);
 }
 
+.hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  font-size: 7px;
+  font-weight: 700;
+  color: var(--text-dim);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
 .value {
   font-size: 14px;
   font-weight: 700;
   font-family: var(--font-mono);
   color: var(--text-secondary);
+}
+
+.tipFooter {
+  height: 26px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  background: var(--bg-elevated);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  border-top: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.4;
+  transition: opacity 0.12s ease, color 0.12s ease;
+}
+
+.tipFooterActive {
+  opacity: 1;
+  color: var(--text-muted);
 }
