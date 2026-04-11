@@ -10,7 +10,9 @@ const NAV_ITEMS = [
   { href: "/timeframe-stats", label: "Timeframe Stats" },
   { href: "/expectancy", label: "Expectancy" },
   { href: "/symbols", label: "Symbols" },
+  { href: "/path-buckets", label: "Path Buckets" },
 ];
+
 export default function NavBar() {
   const pathname = usePathname() ?? "";
 
