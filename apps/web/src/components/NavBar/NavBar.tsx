@@ -13,6 +13,8 @@ const NAV_ITEMS = [
   { href: "/symbols", label: "Symbols", desc: "Which coins carry the edge — per-symbol profitability and volatility" },
   { href: "/path-buckets", label: "Path Buckets", desc: "How trades resolve — full TP3, partial exits, or stopped out" },
   { href: "/model-equity", label: "Model Equity", desc: "Final vs peak equity and max drawdown across all exit models" },
+  { href: "/symbol-models", label: "Symbol × Model", desc: "How each exit model performs per symbol — compare TP1-first vs Ladder vs TP2 vs Split" },
+
 ];
 
 export default function NavBar() {
