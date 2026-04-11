@@ -1,5 +1,5 @@
 {
   "rust-analyzer.linkedProjects": [
-    "apps/api/Cargo.toml"
+    "apps/backend/Cargo.toml"
   ]
 }

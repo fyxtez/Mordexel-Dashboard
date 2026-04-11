@@ -25,7 +25,6 @@ pub fn normalize_text(text: Option<Value>) -> String {
     }
 }
 
-
 /// Attempt to parse a single message body into a `TradeEvent`.
 pub fn parse_trade_event(text: &str) -> Option<TradeEvent> {
     // Example:
@@ -88,9 +87,8 @@ pub fn parse_trade_event(text: &str) -> Option<TradeEvent> {
 
     // 🛡️ SL
     if text.contains("Current Trade") && text.contains("🛡️ SL") {
-        let re =
-            Regex::new(r"(?s)🛡️ SL\s+([A-Z]+)\s+·.*?⏱️\s*([0-9a-zA-Z]+).*?Entry:\s*([0-9.]+)")
-                .ok()?;
+        let re = Regex::new(r"(?s)🛡️ SL\s+([A-Z]+)\s+·.*?⏱️\s*([0-9a-zA-Z]+).*?Entry:\s*([0-9.]+)")
+            .ok()?;
 
         let cap = re.captures(text)?;
 

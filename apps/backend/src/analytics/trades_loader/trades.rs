@@ -150,28 +150,28 @@ pub fn build_trade_records(clean_messages: &[CleanMessage]) -> Vec<TradeRecord> 
         ))
     });
 
-let now = Utc::now();
-let stale_after = Duration::days(3);
+    let now = Utc::now();
+    let stale_after = Duration::days(3);
 
-for t in &out {
-    let Some(opened_at) = t.opened_at else {
-        continue;
-    };
+    for t in &out {
+        let Some(opened_at) = t.opened_at else {
+            continue;
+        };
 
-    if t.is_closed {
-        continue;
-    }
+        if t.is_closed {
+            continue;
+        }
 
-    let has_progress = t.tp1_at.is_some() || t.tp2_at.is_some() || t.tp3_at.is_some();
-    if !has_progress {
-        continue;
-    }
+        let has_progress = t.tp1_at.is_some() || t.tp2_at.is_some() || t.tp3_at.is_some();
+        if !has_progress {
+            continue;
+        }
 
-    if now - opened_at < stale_after {
-        continue;
-    }
+        if now - opened_at < stale_after {
+            continue;
+        }
 
-    println!(
+        println!(
         "stale unresolved trade: {} {} entry={} opened_at={:?} tp1={:?} tp2={:?} tp3={:?} sl={:?}",
         t.symbol,
         t.timeframe,
@@ -182,7 +182,7 @@ for t in &out {
         t.tp3_at,
         t.sl_at
     );
-}
+    }
 
     out
 }

@@ -32,13 +32,13 @@ pub struct CleanMessage {
 
 #[derive(Debug)]
 pub enum TradeEvent {
-NewSignal {
-    symbol: String,
-    timeframe: String,
-    entry: String,
-    stop_loss: String,
-    side: TradeSide,
-},
+    NewSignal {
+        symbol: String,
+        timeframe: String,
+        entry: String,
+        stop_loss: String,
+        side: TradeSide,
+    },
     TakeProfit {
         symbol: String,
         timeframe: String,

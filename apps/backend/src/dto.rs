@@ -74,7 +74,6 @@ pub struct OverviewInsightDto {
     pub edge_pct: f64,
 }
 
-
 #[derive(Debug, Serialize)]
 pub struct TradeDto {
     pub symbol: String,
@@ -90,7 +89,6 @@ pub struct TradeDto {
     pub first_outcome: Option<String>,
     pub is_closed: bool,
 }
-
 
 impl From<TradeRecord> for TradeDto {
     fn from(value: TradeRecord) -> Self {
@@ -118,8 +116,6 @@ impl From<TradeRecord> for TradeDto {
         }
     }
 }
-
-
 
 impl From<&TradeRecord> for TradeDto {
     fn from(value: &TradeRecord) -> Self {

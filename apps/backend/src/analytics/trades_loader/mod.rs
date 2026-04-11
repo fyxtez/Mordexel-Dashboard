@@ -2,16 +2,19 @@ mod parsing;
 pub mod trades;
 mod utils;
 
-use std::fs;
 use chrono::{NaiveDateTime, TimeZone, Utc};
 use chrono_tz::Europe::Belgrade;
+use std::fs;
 
-use crate::analytics::{trades_loader::parsing::normalize_text, types::{CleanMessage, TelegramExport}};
+use crate::analytics::{
+    trades_loader::parsing::normalize_text,
+    types::{CleanMessage, TelegramExport},
+};
 
 pub fn get_telegram_export() -> Result<TelegramExport, Box<dyn std::error::Error>> {
     let file_content = fs::read_to_string("result.json")?;
     let export: TelegramExport = serde_json::from_str(&file_content)?;
-    
+
     Ok(export)
 }
 

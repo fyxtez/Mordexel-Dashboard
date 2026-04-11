@@ -1,10 +1,13 @@
-use axum::{Json, extract::State};
+use axum::{extract::State, Json};
 use serde::Serialize;
 
-use crate::{dto::{
-    OverviewHealthDto, OverviewInsightDto, OverviewMetaDto, OverviewPerformanceDto,
-    OverviewResponseDto, OverviewRiskDto, OverviewTotalTradesDto, TradeDto,
-}, state::AppState};
+use crate::{
+    dto::{
+        OverviewHealthDto, OverviewInsightDto, OverviewMetaDto, OverviewPerformanceDto,
+        OverviewResponseDto, OverviewRiskDto, OverviewTotalTradesDto, TradeDto,
+    },
+    state::AppState,
+};
 
 #[derive(Debug, Serialize)]
 pub struct HealthResponse {
@@ -57,18 +60,13 @@ pub async fn get_overview(State(state): State<AppState>) -> Json<OverviewRespons
             solo_avg_r: 0.291,
             edge_pct: 116.0,
         },
-        total_trades: OverviewTotalTradesDto{
-            total_trades:state.trades.len() as u32
-        }
+        total_trades: OverviewTotalTradesDto {
+            total_trades: state.trades.len() as u32,
+        },
     })
 }
-
 pub async fn get_trades(State(state): State<AppState>) -> Result<Json<Vec<TradeDto>>, String> {
-    let items: Vec<TradeDto> = state
-        .trades
-        .iter()
-        .map(|t| TradeDto::from(t))
-        .collect();
+    let items: Vec<TradeDto> = state.trades.iter().map(TradeDto::from).collect();
 
     Ok(Json(items))
 }
