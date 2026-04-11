@@ -10,4 +10,15 @@ export interface PathBucketTimeframe {
   buckets: PathBucketEntry[];
 }
 
+export interface SymbolPathBucket {
+  symbol: string;
+  total: number;
+  buckets: PathBucketEntry[];
+}
+
+export interface SymbolPathBucketTimeframe {
+  timeframe: string;
+  symbols: SymbolPathBucket[];
+}
+
 export type PathBucketsResponseDto = PathBucketTimeframe[];
