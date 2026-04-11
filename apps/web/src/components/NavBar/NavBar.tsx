@@ -7,22 +7,23 @@ import styles from "./NavBar.module.css";
 const NAV_ITEMS = [
   { href: "/", label: "Overview" },
   { href: "/trades", label: "All Trades" },
-  // Future tabs go here:
+  { href: "/timeframe-stats", label: "Timeframe Stats" },
+  // Future:
   // { href: "/symbols", label: "Symbols" },
-  // { href: "/models", label: "Models" },
-  // { href: "/timing", label: "Timing" },
-  // { href: "/scoring", label: "Signal Score" },
-  // { href: "/live", label: "Live Signal" },
 ];
 
 export default function NavBar() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   return (
     <nav className={styles.nav}>
       <div className={styles.inner}>
         {NAV_ITEMS.map((item) => {
-          const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const active =
+            item.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(item.href);
+
           return (
             <Link
               key={item.href}
