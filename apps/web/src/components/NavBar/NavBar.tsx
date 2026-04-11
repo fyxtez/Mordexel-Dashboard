@@ -8,10 +8,8 @@ const NAV_ITEMS = [
   { href: "/", label: "Overview" },
   { href: "/trades", label: "All Trades" },
   { href: "/timeframe-stats", label: "Timeframe Stats" },
-  // Future:
-  // { href: "/symbols", label: "Symbols" },
+  { href: "/expectancy", label: "Expectancy" },
 ];
-
 export default function NavBar() {
   const pathname = usePathname() ?? "";
 
