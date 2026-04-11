@@ -43,6 +43,14 @@
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
+
+
+  --page-max-width: 1280px;
+  --page-padding-x: 32px;
+  --page-padding-y: 24px;
+  --page-padding-bottom: 64px;
+  --section-gap: 24px;
+  --card-gap: 16px;
 }
 
 /* ── Reset ─────────────────────────────────────────────────────────── */
@@ -64,4 +72,32 @@ body {
   color: var(--text-primary);
   font-family: var(--font-display);
   line-height: 1.5;
+}
+
+
+html,
+body {
+  min-width: 320px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --page-max-width: 100%;
+    --page-padding-x: 20px;
+    --section-gap: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --page-padding-x: 14px;
+    --page-padding-y: 16px;
+    --page-padding-bottom: 40px;
+    --section-gap: 16px;
+    --card-gap: 12px;
+  }
 }

@@ -53,9 +53,9 @@
   color: var(--text-secondary);
 }
 
-.symActive {
-  /* border-color, color, background set inline via style */
-}
+/* .symActive {
+   border-color, color, background set inline via style 
+} */
 
 /* ── Coming soon ──────────────────────────────────────────────────── */
 .comingSoon {

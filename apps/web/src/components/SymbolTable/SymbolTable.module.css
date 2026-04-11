@@ -117,3 +117,39 @@
   opacity: 1;
   color: var(--text-muted);
 }
+
+
+.wrapper {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--bg-card);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.th {
+  position: sticky;
+  top: 0;
+  padding: 12px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.td,
+.tdRight {
+  padding: 12px 14px;
+}
+
+.symbol {
+  font-size: 14px;
+}

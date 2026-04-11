@@ -1,12 +1,12 @@
 .card {
-  padding: var(--space-md) 20px;
+  padding: 20px 22px;
   background: var(--bg-card);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  gap: 6px;
+  transition: background 0.2s, border-color 0.2s;
 }
 
 .card:hover {
@@ -16,23 +16,23 @@
 
 .label {
   font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-weight: 600;
 }
 
 .value {
-  font-size: 24px;
+  font-size: clamp(24px, 2vw, 32px);
   font-weight: 700;
-  color: var(--text-primary);
   font-family: var(--font-display);
-  line-height: 1.15;
+  line-height: 1.1;
+  color: var(--text-primary);
 }
 
 .sub {
   font-size: 11px;
-  color: var(--text-muted);
   font-family: var(--font-mono);
+  color: var(--text-muted);
 }

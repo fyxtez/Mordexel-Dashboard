@@ -136,3 +136,15 @@
   font-family: var(--font-mono);
   color: var(--text-secondary);
 }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
