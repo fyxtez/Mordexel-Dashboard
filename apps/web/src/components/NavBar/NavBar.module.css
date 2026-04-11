@@ -40,3 +40,22 @@
   color: var(--text-primary);
   border-bottom-color: var(--color-info);
 }
+
+.tipBar {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: height 0.15s ease, opacity 0.15s ease, padding 0.15s ease;
+}
+
+.tipVisible {
+  height: 28px;
+  padding: 6px 20px;
+  opacity: 1;
+}
