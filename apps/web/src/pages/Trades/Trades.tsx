@@ -5,45 +5,50 @@ import type { TradeRecord } from "@/types/trades";
 import TradeRow from "@/components/TradeRow";
 import TradeFilters, { type TradeFilterState } from "@/components/TradeFilters";
 import styles from "./Trades.module.css";
+import { getTradeLifecycleStatus } from "@/types/trades-status";
 
 interface TradesProps {
-  initialData: TradeRecord[];
+  allTrades: TradeRecord[];
 }
 
-export default function Trades({ initialData }: TradesProps) {
+export default function Trades({ allTrades }: TradesProps) {
   const [filters, setFilters] = useState<TradeFilterState>({
     symbol: "ALL",
     timeframe: "ALL",
     status: "ALL",
   });
 
+  const trades = useMemo(() => {
+    return allTrades.filter((t) => t.timeframe === "30m");
+  }, [allTrades]);
+
   const symbols = useMemo(() => {
-    const set = new Set(initialData.map((t) => t.symbol));
+    const set = new Set(trades.map((t) => t.symbol));
     return Array.from(set).sort();
-  }, [initialData]);
+  }, [trades]);
 
   const timeframes = useMemo(() => {
-    const set = new Set(initialData.map((t) => t.timeframe));
+    const set = new Set(trades.map((t) => t.timeframe));
     return Array.from(set).sort();
-  }, [initialData]);
+  }, [trades]);
 
   const filtered = useMemo(() => {
-    let result = initialData;
+    let result = trades;
+
     if (filters.symbol !== "ALL") {
       result = result.filter((t) => t.symbol === filters.symbol);
     }
+
     if (filters.timeframe !== "ALL") {
       result = result.filter((t) => t.timeframe === filters.timeframe);
     }
-    if (filters.status === "open") {
-      result = result.filter((t) => !t.is_closed);
-    } else if (filters.status === "closed") {
-      result = result.filter((t) => t.is_closed);
-    } else if (filters.status === "sl") {
-      result = result.filter((t) => !!t.sl_at);
-    }
+
+
+if (filters.status !== "ALL") {
+  result = result.filter((t) => getTradeLifecycleStatus(t) === filters.status);
+}
     return result;
-  }, [initialData, filters]);
+  }, [trades, filters]);
 
   const sorted = useMemo(() => {
     return [...filtered].sort((a, b) => {
@@ -57,7 +62,7 @@ export default function Trades({ initialData }: TradesProps) {
     <div className={styles.page}>
       <div className={styles.header}>
         <h1 className={styles.title}>All Trades</h1>
-        <span className={styles.badge}>{initialData.length} total</span>
+        <span className={styles.badge}>{trades.length} total</span>
       </div>
 
       <TradeFilters
@@ -65,7 +70,7 @@ export default function Trades({ initialData }: TradesProps) {
         onChange={setFilters}
         symbols={symbols}
         timeframes={timeframes}
-        totalCount={initialData.length}
+        totalCount={trades.length}
         filteredCount={filtered.length}
       />
 

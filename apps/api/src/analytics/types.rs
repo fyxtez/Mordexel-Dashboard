@@ -55,7 +55,7 @@ NewSignal {
 // ── Outcome / signal state ────────────────────────────────────────
 
 #[derive(Debug, Clone, Copy)]
-pub enum Outcome {
+pub enum TradeOutcome {
     TP1,
     TP2,
     TP3,
@@ -84,7 +84,7 @@ pub struct TradeRecord {
     pub tp3_at: Option<DateTime<Utc>>,
     pub sl_at: Option<DateTime<Utc>>,
 
-    pub first_outcome: Option<Outcome>,
+    pub first_outcome: Option<TradeOutcome>,
     pub is_closed: bool,
 }
 

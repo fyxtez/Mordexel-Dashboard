@@ -77,9 +77,10 @@ export default function TradeFilters({
         <span className={styles.filterLabel}>Status</span>
         <div className={styles.chips}>
           <FilterChip label="All" active={filters.status === "ALL"} onClick={() => setStatus("ALL")} />
-          <FilterChip label="Open" active={filters.status === "open"} onClick={() => setStatus("open")} />
-          <FilterChip label="Closed" active={filters.status === "closed"} onClick={() => setStatus("closed")} />
-          <FilterChip label="SL" active={filters.status === "sl"} onClick={() => setStatus("sl")} />
+<FilterChip label="Live" active={filters.status === "live"} onClick={() => setStatus("live")} />
+<FilterChip label="TP3" active={filters.status === "tp3"} onClick={() => setStatus("tp3")} />
+<FilterChip label="SL" active={filters.status === "sl"} onClick={() => setStatus("sl")} />
+<FilterChip label="Stale" active={filters.status === "stale"} onClick={() => setStatus("stale")} />
         </div>
       </div>
 

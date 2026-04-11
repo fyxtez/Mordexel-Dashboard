@@ -5,6 +5,7 @@ interface TrendIndicatorProps {
   label: string;
 }
 
+// TODO
 const ICONS: Record<string, string> = {
   up: "↑",
   down: "↓",

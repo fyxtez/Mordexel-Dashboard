@@ -68,7 +68,12 @@ export default function TradeRow({ trade }: TradeRowProps) {
             {trade.symbol.replace("USDT", "")}
           </span>
           <span className={styles.tf}>{trade.timeframe}</span>
-          <span className={styles.side}>{trade.side === "Long" ? "↑" : "↓"}</span>
+          <span
+            className={`${styles.sideBadge} ${trade.side === "Long" ? styles.long : styles.short
+              }`}
+          >
+            {trade.side === "Long" ? "LONG" : "SHORT"}
+          </span>
         </div>
         <div className={styles.priceRow}>
           <span className={styles.priceLabel}>Entry</span>

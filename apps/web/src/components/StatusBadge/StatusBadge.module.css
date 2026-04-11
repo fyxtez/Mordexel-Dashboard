@@ -29,16 +29,6 @@
   background: rgba(56, 189, 248, 0.12);
 }
 
-.tp1 {
-  color: #a3e635;
-  background: rgba(163, 230, 53, 0.1);
-}
-
-.tp2 {
-  color: var(--color-positive);
-  background: var(--color-positive-dim);
-}
-
 .tp3 {
   color: #4ade80;
   background: rgba(74, 222, 128, 0.12);
@@ -49,7 +39,7 @@
   background: var(--color-danger-dim);
 }
 
-.pending {
-  color: var(--text-muted);
-  background: var(--bg-elevated);
+.stale {
+  color: var(--color-warning);
+  background: var(--color-warning-dim);
 }

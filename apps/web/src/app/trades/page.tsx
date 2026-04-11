@@ -1,6 +1,8 @@
-import { MOCK_TRADES } from "@/data/mock-trades";
 import Trades from "@/pages/Trades";
+import { getTrades } from "@/types/trades-api";
 
-export default function TradesPage() {
-  return <Trades initialData={MOCK_TRADES} />;
+export default async function TradesPage() {
+  const trades = await getTrades();
+
+  return <Trades allTrades={trades} />;
 }

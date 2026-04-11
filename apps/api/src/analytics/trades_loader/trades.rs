@@ -1,16 +1,30 @@
-use chrono::Utc;
 use std::collections::HashMap;
 
-use crate::analytics::{trades_loader::{parsing::parse_trade_event, utils::is_banned_symbol}, types::*};
+use chrono::{Duration, TimeZone, Utc};
+
+use crate::analytics::{
+    trades_loader::{parsing::parse_trade_event, utils::is_banned_symbol},
+    types::*,
+};
 
 /// Walk cleaned messages chronologically and produce structured `TradeRecord`s.
 pub fn build_trade_records(clean_messages: &[CleanMessage]) -> Vec<TradeRecord> {
     let mut trades: HashMap<SignalKey, TradeRecord> = HashMap::new();
+    let dataset_start = Utc.with_ymd_and_hms(2026, 2, 6, 0, 0, 0).unwrap();
 
     for msg in clean_messages {
         let Some(event) = parse_trade_event(&msg.text) else {
             continue;
         };
+
+        let Some(event_time) = msg.date else {
+            eprintln!("event missing date, msg_id={}", msg._id);
+            continue;
+        };
+
+        if event_time < dataset_start {
+            continue;
+        }
 
         match event {
             TradeEvent::NewSignal {
@@ -31,7 +45,7 @@ pub fn build_trade_records(clean_messages: &[CleanMessage]) -> Vec<TradeRecord> 
                     entry,
                     stop_loss,
                     side,
-                    opened_at: msg.date,
+                    opened_at: Some(event_time),
                     tp1_at: None,
                     tp2_at: None,
                     tp3_at: None,
@@ -56,27 +70,40 @@ pub fn build_trade_records(clean_messages: &[CleanMessage]) -> Vec<TradeRecord> 
                     continue;
                 };
 
+                // let Some(tr) = trades.get_mut(&key) else {
+                //     eprintln!(
+                //         "unmatched event: time={} symbol={} timeframe={} entry={} msg_id={}",
+                //         event_time.to_rfc3339(),
+                //         symbol,
+                //         timeframe,
+                //         entry,
+                //         msg._id
+                //     );
+                //     continue;
+                // };
+
                 match level {
                     1 => {
-                        tr.tp1_at.get_or_insert(msg.date.unwrap_or_else(Utc::now));
+                        tr.tp1_at.get_or_insert(event_time);
                         if tr.first_outcome.is_none() {
-                            tr.first_outcome = Some(Outcome::TP1);
+                            tr.first_outcome = Some(TradeOutcome::TP1);
                         }
                     }
                     2 => {
-                        tr.tp1_at.get_or_insert(msg.date.unwrap_or_else(Utc::now));
-                        tr.tp2_at.get_or_insert(msg.date.unwrap_or_else(Utc::now));
+                        tr.tp1_at.get_or_insert(event_time);
+                        tr.tp2_at.get_or_insert(event_time);
                         if tr.first_outcome.is_none() {
-                            tr.first_outcome = Some(Outcome::TP2);
+                            tr.first_outcome = Some(TradeOutcome::TP1);
                         }
                     }
                     3 => {
-                        tr.tp1_at.get_or_insert(msg.date.unwrap_or_else(Utc::now));
-                        tr.tp2_at.get_or_insert(msg.date.unwrap_or_else(Utc::now));
-                        tr.tp3_at.get_or_insert(msg.date.unwrap_or_else(Utc::now));
+                        tr.tp1_at.get_or_insert(event_time);
+                        tr.tp2_at.get_or_insert(event_time);
+                        tr.tp3_at.get_or_insert(event_time);
                         if tr.first_outcome.is_none() {
-                            tr.first_outcome = Some(Outcome::TP3);
+                            tr.first_outcome = Some(TradeOutcome::TP1);
                         }
+                        tr.is_closed = true;
                     }
                     _ => {}
                 }
@@ -96,9 +123,17 @@ pub fn build_trade_records(clean_messages: &[CleanMessage]) -> Vec<TradeRecord> 
                     continue;
                 };
 
-                tr.sl_at.get_or_insert(msg.date.unwrap_or_else(Utc::now));
+                // let Some(tr) = trades.get_mut(&key) else {
+                //     eprintln!(
+                //         "unmatched event: symbol={} timeframe={} entry={} text_id={}",
+                //         symbol, timeframe, entry, msg._id
+                //     );
+                //     continue;
+                // };
+
+                tr.sl_at.get_or_insert(event_time);
                 if tr.first_outcome.is_none() {
-                    tr.first_outcome = Some(Outcome::SL);
+                    tr.first_outcome = Some(TradeOutcome::SL);
                 }
                 tr.is_closed = true;
             }
@@ -114,6 +149,41 @@ pub fn build_trade_records(clean_messages: &[CleanMessage]) -> Vec<TradeRecord> 
             &b.entry,
         ))
     });
+
+let now = Utc::now();
+let stale_after = Duration::days(3);
+
+for t in &out {
+    let Some(opened_at) = t.opened_at else {
+        continue;
+    };
+
+    if t.is_closed {
+        continue;
+    }
+
+    let has_progress = t.tp1_at.is_some() || t.tp2_at.is_some() || t.tp3_at.is_some();
+    if !has_progress {
+        continue;
+    }
+
+    if now - opened_at < stale_after {
+        continue;
+    }
+
+    println!(
+        "stale unresolved trade: {} {} entry={} opened_at={:?} tp1={:?} tp2={:?} tp3={:?} sl={:?}",
+        t.symbol,
+        t.timeframe,
+        t.entry,
+        t.opened_at,
+        t.tp1_at,
+        t.tp2_at,
+        t.tp3_at,
+        t.sl_at
+    );
+}
+
     out
 }
 
@@ -140,10 +210,10 @@ pub fn print_trade_records(trades: &[TradeRecord]) {
             if t.tp3_at.is_some() { "Y" } else { "-" },
             if t.sl_at.is_some() { "Y" } else { "-" },
             match t.first_outcome {
-                Some(Outcome::TP1) => "TP1",
-                Some(Outcome::TP2) => "TP2",
-                Some(Outcome::TP3) => "TP3",
-                Some(Outcome::SL) => "SL",
+                Some(TradeOutcome::TP1) => "TP1",
+                Some(TradeOutcome::TP2) => "TP2",
+                Some(TradeOutcome::TP3) => "TP3",
+                Some(TradeOutcome::SL) => "SL",
                 None => "-",
             }
         );

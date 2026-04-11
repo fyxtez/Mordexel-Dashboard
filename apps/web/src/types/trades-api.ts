@@ -11,5 +11,6 @@ export async function getTrades(): Promise<TradesResponseDto> {
   if (!response.ok) {
     throw new Error(`Failed to fetch trades: ${response.status}`);
   }
+
   return response.json();
 }

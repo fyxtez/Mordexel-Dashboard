@@ -3,7 +3,7 @@ use serde::Serialize;
 
 use crate::{dto::{
     OverviewHealthDto, OverviewInsightDto, OverviewMetaDto, OverviewPerformanceDto,
-    OverviewResponseDto, OverviewRiskDto, OverviewTotalTradesDto,
+    OverviewResponseDto, OverviewRiskDto, OverviewTotalTradesDto, TradeDto,
 }, state::AppState};
 
 #[derive(Debug, Serialize)]
@@ -61,4 +61,14 @@ pub async fn get_overview(State(state): State<AppState>) -> Json<OverviewRespons
             total_trades:state.trades.len() as u32
         }
     })
+}
+
+pub async fn get_trades(State(state): State<AppState>) -> Result<Json<Vec<TradeDto>>, String> {
+    let items: Vec<TradeDto> = state
+        .trades
+        .iter()
+        .map(|t| TradeDto::from(t))
+        .collect();
+
+    Ok(Json(items))
 }
